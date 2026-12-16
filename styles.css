@@ -230,6 +230,9 @@ a {
 .hero-photo-frame {
     border: 1px solid var(--ink);
     background: var(--surface);
+    max-width: 280px;
+    width: 100%;
+    justify-self: end;
 }
 
 .photo-meta {
