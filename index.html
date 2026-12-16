@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nurhana C. Aminulla — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container nav-bar">
+            <a href="#top" class="logo" id="nav-logo">HANA</a>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+                MENU
+            </button>
+            <nav class="nav-links" id="nav-links">
+                <a href="#about"><span>01</span> About</a>
+                <a href="#projects"><span>02</span> Projects</a>
+                <a href="#experience"><span>03</span> Experience</a>
+                <a href="#contact"><span>04</span> Contact</a>
+                <a href="admin.html" class="nav-admin">CMS</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- HERO -->
+        <section class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <p class="mono-tag" id="hero-location"></p>
+                    <h1 id="hero-name"></h1>
+                    <h2 class="hero-role" id="hero-title"></h2>
+                    <p class="hero-intro" id="hero-intro"></p>
+                    <div class="button-row">
+                        <a href="#projects" class="btn btn-primary">View Selected Work &darr;</a>
+                        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+                    </div>
+                </div>
+
+                <div class="hero-photo-frame">
+                    <div class="photo-meta">
+                        <span>PORTRAIT</span>
+                        <span>BSCS</span>
+                    </div>
+                    <div class="photo-wrap">
+                        <img src="img/picture.png" alt="Nurhana C. Aminulla" id="hero-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 01 / ABOUT & SKILLS -->
+        <section id="about" class="grid-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-num">01 /</span>
+                    <h2>About &amp; Skills</h2>
+                </div>
+                <div class="two-col-grid">
+                    <div class="grid-cell">
+                        <p class="cell-label">BACKGROUND</p>
+                        <p class="body-copy" id="about-text"></p>
+                    </div>
+                    <div class="grid-cell">
+                        <p class="cell-label">TECHNICAL STACK</p>
+                        <div class="tag-list" id="skills-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 / SELECTED PROJECTS -->
+        <section id="projects" class="grid-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-num">02 /</span>
+                    <h2>Selected Projects</h2>
+                </div>
+                <div class="project-list" id="projects-list"></div>
+            </div>
+        </section>
+
+        <!-- 03 / EXPERIENCE & EDUCATION -->
+        <section id="experience" class="grid-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-num">03 /</span>
+                    <h2>Experience &amp; Education</h2>
+                </div>
+
+                <div class="exp-list" id="experiences-list"></div>
+
+                <div class="two-col-grid edu-grid">
+                    <div class="grid-cell">
+                        <p class="cell-label">EDUCATION</p>
+                        <div id="educations-list"></div>
+                    </div>
+                    <div class="grid-cell">
+                        <p class="cell-label">CERTIFICATIONS &amp; TRAINING</p>
+                        <div id="certifications-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 / CONTACT -->
+        <section id="contact" class="grid-section contact-section">
+            <div class="container contact-bar">
+                <div>
+                    <span class="section-num">04 / CONTACT</span>
+                    <h2>Let’s build something.</h2>
+                </div>
+                <div class="contact-links">
+                    <a href="#" id="contact-email" class="btn btn-primary">Email</a>
+                    <a href="#" id="contact-linkedin" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn &nearr;</a>
+                    <a href="#" id="contact-github" target="_blank" rel="noopener" class="btn btn-outline">GitHub &nearr;</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-bar">
+            <p id="footer-text"></p>
+            <p class="mono-tag" id="footer-location"></p>
+        </div>
+    </footer>
+
+    <script>
+        const DEFAULT_DATA = {
+            profile: {
+                name: 'Nurhana C. Aminulla',
+                logo: 'HANA',
+                title: 'BS Computer Science Student',
+                intro: 'BSCS student crafting full-stack web and mobile systems. Focused on clean interfaces, relational databases, and practical software.',
+                about: 'I am a Bachelor of Science in Computer Science student at Western Mindanao State University. I bridge the gap between clean, intuitive user interfaces and robust, secure backend architectures—turning complex real-world workflows into reliable digital systems.',
+                location: 'Zamboanga City, Philippines',
+                email: 'ae202401727@wmsu.edu.ph',
+                linkedin: 'https://www.linkedin.com/in/hanaaminulla996',
+                github: 'https://github.com/nurhana4minulla',
+                skills: 'PHP, Kotlin, C++, JavaScript, Python, Java, SQL, HTML & CSS, MySQL, Firebase, SQLite, Git/GitHub, Figma, Android Studio, Postman',
+                footer: '© 2026 Nurhana C. Aminulla'
+            },
+            projects: [
+                {
+                    title: 'Student Admission System',
+                    description: 'Web-based admission platform streamlining student applications with real-time administrative notifications and automated email confirmations via PHPMailer.',
+                    tech_stack: 'PHP (OOP), MySQL, HTML/CSS',
+                    github_url: 'https://github.com/nurhana4minulla/StudentInformationAdmissionSystem'
+                },
+                {
+                    title: 'Memoir App',
+                    description: 'Privacy-focused Android application merging a photo gallery with a personal diary. Migrated from local SQLite storage to cloud-based Firebase for real-time sync.',
+                    tech_stack: 'Kotlin, Firebase, Android Jetpack',
+                    github_url: 'https://github.com/nurhana4minulla/MemoirFinal'
+                },
+                {
+                    title: 'CCS Inventory System',
+                    description: 'Centralized web interface for equipment lending featuring distinct portals for administrators and students with real-time asset tracking.',
+                    tech_stack: 'HTML/CSS, JavaScript',
+                    github_url: 'https://github.com/IsnajiInna/GROUP3'
+                }
+            ],
+            experiences: [
+                {
+                    role: 'Web Development Intern',
+                    organization: 'DTI-IX Regional Office (Finance & Administrative Office)',
+                    period: 'Practicum / Internship',
+                    description: 'Built the JO/COS Management System using PHP, MySQL, and JavaScript. Engineered transactional CRUD with soft deletes, XSS input sanitization, KPI analytics, CSV exports, and automated CS Form 212 (PDS) & Employment Certification PDF generation via FPDF/FPDI.'
+                }
+            ],
+            educations: [
+                {
+                    school: 'Western Mindanao State University',
+                    program: 'Bachelor of Science in Computer Science',
+                    location: 'Zamboanga City, Philippines',
+                    period: 'Expected Graduation: August 2028'
+                }
+            ],
+            certifications: [
+                {
+                    title: 'DevFest 2025',
+                    issuer: 'Google Developer Groups',
+                    date_earned: 'November 2025'
+                }
+            ]
+        };
+
+        const esc = (str) => String(str || '').replace(/[&<>"']/g, m => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+
+        function renderPortfolio(raw) {
+            const data = (raw && raw.profile) ? raw : DEFAULT_DATA;
+            const p = data.profile;
+
+            document.title = `${p.name} — Portfolio`;
+            document.getElementById('nav-logo').textContent = p.logo;
+            document.getElementById('hero-location').innerHTML = `${esc(p.location)} &bull; AVAILABLE FOR OPPORTUNITIES`;
+            document.getElementById('hero-name').textContent = p.name;
+            document.getElementById('hero-title').textContent = p.title;
+            document.getElementById('hero-intro').textContent = p.intro;
+            document.getElementById('hero-img').alt = p.name;
+            document.getElementById('about-text').textContent = p.about;
+
+            const skills = (p.skills || '').split(',').map(s => s.trim()).filter(Boolean);
+            document.getElementById('skills-list').innerHTML = skills.map(s => `<span class="tag">${esc(s)}</span>`).join('');
+
+            document.getElementById('projects-list').innerHTML = (data.projects || []).map((proj, i) => {
+                const tags = (proj.tech_stack || '').split(',').map(t => t.trim()).filter(Boolean);
+                return `
+                    <article class="project-row">
+                        <div class="project-index">${String(i + 1).padStart(2, '0')}</div>
+                        <div class="project-main">
+                            <h3>${esc(proj.title)}</h3>
+                            <p>${esc(proj.description)}</p>
+                            <div class="tag-list compact">
+                                ${tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}
+                            </div>
+                        </div>
+                        <div class="project-action">
+                            <a href="${esc(proj.github_url)}" target="_blank" rel="noopener" class="arrow-link">Source &nearr;</a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            document.getElementById('experiences-list').innerHTML = (data.experiences || []).map(exp => `
+                <div class="exp-row">
+                    <div class="exp-meta">
+                        <span class="mono-tag">${esc(exp.period)}</span>
+                        <p class="exp-org">${esc(exp.organization)}</p>
+                    </div>
+                    <div class="exp-body">
+                        <h3>${esc(exp.role)}</h3>
+                        <p>${esc(exp.description)}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('educations-list').innerHTML = (data.educations || []).map(edu => `
+                <div class="edu-item">
+                    <h3>${esc(edu.school)}</h3>
+                    <p class="muted-line">${esc(edu.program)}</p>
+                    <p class="muted-line">${esc(edu.location)} &bull; ${esc(edu.period)}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('certifications-list').innerHTML = (data.certifications || []).map(cert => `
+                <div class="edu-item">
+                    <h3>${esc(cert.title)}</h3>
+                    <p class="muted-line">${esc(cert.issuer)} &bull; ${esc(cert.date_earned)}</p>
+                </div>
+            `).join('');
+
+            const emailEl = document.getElementById('contact-email');
+            emailEl.href = `mailto:${p.email}`;
+            emailEl.textContent = p.email;
+            document.getElementById('contact-linkedin').href = p.linkedin;
+            document.getElementById('contact-github').href = p.github;
+            document.getElementById('footer-text').textContent = p.footer;
+            document.getElementById('footer-location').textContent = p.location;
+        }
+
+        // Load live data from Vercel API
+        fetch('/api/portfolio')
+            .then(r => r.ok ? r.json() : {})
+            .then(renderPortfolio)
+            .catch(() => renderPortfolio(DEFAULT_DATA));
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.getElementById('nav-links');
+        menuToggle.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('is-open');
+            menuToggle.setAttribute('aria-expanded', isOpen);
+            menuToggle.textContent = isOpen ? 'CLOSE' : 'MENU';
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('is-open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.textContent = 'MENU';
+            });
+        });
+    </script>
+</body>
+</html>
